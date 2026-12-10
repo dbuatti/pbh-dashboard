@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piano by Heart — Venue Modeler</title>
+<title>Piano by Heart, Venue Modeler</title>
 <style>
   :root {
-    --bg: #0e0c14; --card: #1a1723; --border: #2a2438;
+    --bg: #00022D; --card: #101038; --border: #2c2c5e;
     --text: #e8e2f0; --muted: #9b92ad;
-    --amber: #f0b27a; --purple: #a78bfa; --green: #6ee7a0; --red: #f87171;
+    --amber: #f0b27a; --purple: #e87bbd; --pink: #DB4CA3; --green: #6ee7a0; --red: #f87171;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: Outfit, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     padding: 28px 16px 64px; max-width: 1000px; margin: 0 auto;
     -webkit-font-smoothing: antialiased;
   }
@@ -24,7 +24,12 @@
     padding: 9px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
     background: var(--card); border: 1px solid var(--border); color: var(--muted);
   }
-  .tab.active { color: var(--text); border-color: var(--purple); background: rgba(167,139,250,.12); }
+  .tab.active { color: var(--text); border-color: var(--pink); background: rgba(219,76,163,.16); }
+  button.tab { font: inherit; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 480px; }
+  a.back { display: inline-block; margin-bottom: 14px; font-weight: 700; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
   h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--amber); margin-bottom: 12px; font-weight: 600; }
   .profile { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
@@ -33,7 +38,7 @@
   .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
   .field input {
     width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-    border-radius: 8px; padding: 8px 10px; font-size: 14px;
+    border-radius: 8px; padding: 8px 10px; font-size: 16px;
   }
   .field input:focus { outline: none; border-color: var(--purple); }
   .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
@@ -61,18 +66,19 @@
 </head>
 <body>
 
+<a class="back" href="index.html">← Back to dashboard</a>
 <h1>💰 Venue Modeler</h1>
-<div class="sub">Ticket revenue vs venue costs, per venue. Edit any number — everything recalculates. Fees = Humanitix 4% + $0.99/ticket incl GST, absorbed by you.</div>
+<div class="sub">Ticket revenue vs venue costs, per venue. Use the arrow keys to switch venues. Edit any number, everything recalculates. Fees = Humanitix 4% + $0.99/ticket incl GST, absorbed by you.</div>
 
-<div class="tabs" id="tabs">
-  <div class="tab active" data-v="humm">Inner HUMM (baseline)</div>
-  <div class="tab" data-v="ayg">Artful Yoga Gallery</div>
-  <div class="tab" data-v="ilh">Inner Light Hub</div>
-  <div class="tab" data-v="brunswick">Our Lady's Hall (Brunswick)</div>
-  <div class="tab" data-v="stpeters">St Peter's (East Melb)</div>
-  <div class="tab" data-v="space">The Space (Theatre)</div>
-  <div class="tab" data-v="infinite">Infinite Co (St Kilda)</div>
-  <div class="tab" data-v="blank">Blank venue</div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Venues">
+  <button type="button" class="tab active" role="tab" aria-selected="true" data-v="humm">Inner HUMM (baseline)</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="ayg">Artful Yoga Gallery</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="ilh">Inner Light Hub</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="brunswick">Our Lady's Hall (Brunswick)</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="stpeters">St Peter's (East Melb)</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="space">The Space (Theatre)</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="infinite">Infinite Co (St Kilda)</button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-v="blank">Blank venue</button>
 </div>
 
 <!-- ============ HUMM ============ -->
@@ -80,7 +86,7 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>Inner HUMM</b> — 144 St Kilda Rd, St Kilda. 11 futons. Weekend hire $180+GST ($198) for 2 hrs, 4:30–6:30. Mid-week $150+GST. Hosted session #1 (12 sold, $333) and #2 (19 Dec, published). Sharon promotes through HUMM channels; door code provided; familiar load-in. Baseline venue.
+      <b>Inner HUMM</b>, 144 St Kilda Rd, St Kilda. 11 futons. Weekend hire $180+GST ($198) for 2 hrs, 4:30–6:30. Mid-week $150+GST. Hosted session #1 (12 sold, $333) and #2 (19 Dec, published). Sharon promotes through HUMM channels; door code provided; familiar load-in. Baseline venue.
     </div>
   </div>
   <div class="card">
@@ -99,10 +105,10 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-humm"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-humm"></table>
+    <div class="tablewrap"><table id="sc-humm"></table></div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Deep intimacy.</b> 11 people you mostly know or who found HUMM. Low promotion risk, low set-up burden, the room does the work. Ceiling: ~$190/session. This is the hearth — the place the work feels most alive. Don't grow out of it; grow beside it.</div>
+    <div class="energy"><b>Deep intimacy.</b> 11 people you mostly know or who found HUMM. Low promotion risk, low set-up burden, the room does the work. Ceiling: ~$190/session. This is the hearth, the place the work feels most alive. Don't grow out of it; grow beside it.</div>
   </div>
 </div>
 
@@ -111,13 +117,13 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>Artful Yoga Gallery</b> — not-for-profit community arts/wellness space. <b>25 mats, 40+ chairs, 7 blankets, PA + projector for hire.</b><br><br>
-      <b>Subsidised collab rate: $100+GST/hr ($110) — inclusive of bump-in AND bump-out</b> (standard $180–200/hr). Overtime $100/hr from deposit. Equipment $20+GST/hr. Cleaning $150 flat (+$100/hr beyond 1 hr). No RSA needed (tea not alcohol).<br><br>
+      <b>Artful Yoga Gallery</b>, not-for-profit community arts/wellness space. <b>25 mats, 40+ chairs, 7 blankets, PA + projector for hire.</b><br><br>
+      <b>Subsidised collab rate: $100+GST/hr ($110), inclusive of bump-in AND bump-out</b> (standard $180–200/hr). Overtime $100/hr from deposit. Equipment $20+GST/hr. Cleaning $150 flat (+$100/hr beyond 1 hr). No RSA needed (tea not alcohol).<br><br>
       <b>Terms:</b> 20% deposit to secure · full payment 20 days prior · cancel/reschedule up to 21 days out, no refunds, one date move · they promote you (1 collab post) · you bring console + mic · they can supply trauma-informed staff if needed.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — hire hours include bump-in/out (default 4 hrs: 1 in + 2 event + 1 out)</h3>
+    <h3>Inputs, hire hours include bump-in/out (default 4 hrs: 1 in + 2 event + 1 out)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="25" oninput="calc('ayg')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="5" oninput="calc('ayg')"></div>
@@ -134,11 +140,11 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-ayg"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-ayg"></table>
-    <div class="note"><b>Suggestion:</b> this is a bigger, differently-shaped room with AYG's community behind it. Consider stepping to $40/$45 — the $5 uplift pays the cleaning fee on its own. Their audience skews wellness-curious; the not-for-profit mission angle suits your "healing work" framing.</div>
+    <div class="tablewrap"><table id="sc-ayg"></table></div>
+    <div class="note"><b>Suggestion:</b> this is a bigger, differently-shaped room with AYG's community behind it. Consider stepping to $40/$45, the $5 uplift pays the cleaning fee on its own. Their audience skews wellness-curious; the not-for-profit mission angle suits your "healing work" framing.</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Community scale-up.</b> 25 people is 2.3× HUMM — more strangers, more setup (their mats/chairs/blankets help), 4 hrs of venue commitment vs 2. Break-even lands around 16 tickets: below that you're working hard for pocket money. The collab post and AYG's mission alignment are worth real marketing value. Run it when you have a full month's promo runway, not as a swap-in for HUMM.</div>
+    <div class="energy"><b>Community scale-up.</b> 25 people is 2.3× HUMM, more strangers, more setup (their mats/chairs/blankets help), 4 hrs of venue commitment vs 2. Break-even lands around 16 tickets: below that you're working hard for pocket money. The collab post and AYG's mission alignment are worth real marketing value. Run it when you have a full month's promo runway, not as a swap-in for HUMM.</div>
   </div>
 </div>
 
@@ -147,11 +153,11 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>Inner Light Hub</b> — 772 Glen Huntly Rd, Caulfield South VIC 3162. Holistic wellness space (Victoria Tsonis, Liza, Karina). <b>Workshop space: 4–6 lying down (10 seated).</b> Mats, blankets, pillows and candles provided; kitchen, toilets, wifi and waiting area included. Evening bookings fine. Room hire flyer: Workshop space $50/hr or $150/day; private consulting room $25/hr ($100/6-hr day); practitioner room with treatment table $30/hr ($100/6-hr day). Tea/coffee included. Friendly, collaborative owner — open to session exchange.
+      <b>Inner Light Hub</b>, 772 Glen Huntly Rd, Caulfield South VIC 3162. Holistic wellness space (Victoria Tsonis, Liza, Karina). <b>Workshop space: 4–6 lying down (10 seated).</b> Mats, blankets, pillows and candles provided; kitchen, toilets, wifi and waiting area included. Evening bookings fine. Room hire flyer: Workshop space $50/hr or $150/day; private consulting room $25/hr ($100/6-hr day); practitioner room with treatment table $30/hr ($100/6-hr day). Tea/coffee included. Friendly, collaborative owner, open to session exchange.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — hire by the hour (default 3 hrs: 1 in + 1.5 event + 0.5 out)</h3>
+    <h3>Inputs, hire by the hour (default 3 hrs: 1 in + 1.5 event + 0.5 out)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="5" oninput="calc('ilh')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="2" oninput="calc('ilh')"></div>
@@ -168,11 +174,11 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-ilh"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-ilh"></table>
-    <div class="note"><b>Suggestion:</b> tiny room (4–6 on mats) — this is the most intimate of all venues, smaller than HUMM. Treat it as a "salon" or a private/duet session, or pair with the consulting room for 1:1 kinesiology. $50/hr is the cheapest hire; the $150/day rate only wins if you stay 4+ hrs. Bring your own keyboard (no piano on site).</div>
+    <div class="tablewrap"><table id="sc-ilh"></table></div>
+    <div class="note"><b>Suggestion:</b> tiny room (4–6 on mats), this is the most intimate of all venues, smaller than HUMM. Treat it as a "salon" or a private/duet session, or pair with the consulting room for 1:1 kinesiology. $50/hr is the cheapest hire; the $150/day rate only wins if you stay 4+ hrs. Bring your own keyboard (no piano on site).</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Salon scale.</b> 4–6 people on mats is a different, smaller thing — almost a private concert. Very low risk, very low revenue ceiling (~$120–200). Worth it as a monthly "by donation" or as a kinesiology-adjacent offering, and as a relationship-builder with Victoria. Don't expect it to replace HUMM; let it sit beside it.</div>
+    <div class="energy"><b>Salon scale.</b> 4–6 people on mats is a different, smaller thing, almost a private concert. Very low risk, very low revenue ceiling (~$120–200). Worth it as a monthly "by donation" or as a kinesiology-adjacent offering, and as a relationship-builder with Victoria. Don't expect it to replace HUMM; let it sit beside it.</div>
   </div>
 </div>
 
@@ -181,11 +187,11 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>Our Lady Help of Christians Hall</b> — 49 Nicholson Street, Brunswick East (Emmaus Parish, John Maulden, Facility Manager). <b>Large carpeted area plus timber dance floor, good for mats.</b> No piano. Lighting not dimmable (wall up-lights only, or with fluorescents/downlights). <b>$330 inc GST for a 3-hour booking</b> (St Ambrose's Hall is unavailable — regular client). Capacity not stated; estimate 30–40. Tea/kitchen? Not specified in the email — confirm. St Ambrose's itself (3 Dawson St) is currently unavailable.
+      <b>Our Lady Help of Christians Hall</b>, 49 Nicholson Street, Brunswick East (Emmaus Parish, John Maulden, Facility Manager). <b>Large carpeted area plus timber dance floor, good for mats.</b> No piano. Lighting not dimmable (wall up-lights only, or with fluorescents/downlights). <b>$330 inc GST for a 3-hour booking</b> (St Ambrose's Hall is unavailable, regular client). Capacity not stated; estimate 30–40. Tea/kitchen? Not specified in the email, confirm. St Ambrose's itself (3 Dawson St) is currently unavailable.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — flat 3-hour hire (inc GST)</h3>
+    <h3>Inputs, flat 3-hour hire (inc GST)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="30" oninput="calc('brunswick')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="6" oninput="calc('brunswick')"></div>
@@ -200,24 +206,24 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-brunswick"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-brunswick"></table>
-    <div class="note"><b>Suggestion:</b> non-dimmable lighting is the killer for Piano by Heart (the work needs dim). Up-lights alone might be enough if they're warm — go and look before committing. No piano on site, so bring the PX-S1000/MainStage rig. Confirm kitchen/tea access and capacity before booking. Sunday evening slot is available.</div>
+    <div class="tablewrap"><table id="sc-brunswick"></table></div>
+    <div class="note"><b>Suggestion:</b> non-dimmable lighting is the killer for Piano by Heart (the work needs dim). Up-lights alone might be enough if they're warm, go and look before committing. No piano on site, so bring the PX-S1000/MainStage rig. Confirm kitchen/tea access and capacity before booking. Sunday evening slot is available.</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Hall scale.</b> 30 people in a church hall is a bigger, more formal room than HUMM — closer to St Peter's territory. Break-even is high (~20 tickets) because the hire is $330 flat. Run it as a quarterly "gathering" with a co-host or sound-bath collaborator, not as a monthly. The carpeted mat area is a genuine plus.</div>
+    <div class="energy"><b>Hall scale.</b> 30 people in a church hall is a bigger, more formal room than HUMM, closer to St Peter's territory. Break-even is high (~20 tickets) because the hire is $330 flat. Run it as a quarterly "gathering" with a co-host or sound-bath collaborator, not as a monthly. The carpeted mat area is a genuine plus.</div>
   </div>
 </div>
 
 <!-- ============ ST PETER'S ============ -->
 <div class="venue hidden" id="v-stpeters">
   <div class="card">
-    <h3>Venue profile — capacity estimate, confirm with Eugene</h3>
+    <h3>Venue profile, capacity estimate, confirm with Eugene</h3>
     <div class="profile">
-      <b>St Peter's Eastern Hill Anglican Church</b> — 15 Gisborne Street, East Melbourne (Eugene, Parish Administrator). <b>Rates start at $150/hr ex GST</b> ($165/hr inc GST). 3-hour minimum, flexible. <b>Piano available</b> — need to name the pianist (ideally a musician) so owners can be informed. Saturday afternoons generally fine. Address in a beautiful church; acoustics likely excellent. Capacity not stated — estimate 40 (church hall). Confirm hall size, seating/mats, lighting and kitchen.
+      <b>St Peter's Eastern Hill Anglican Church</b>, 15 Gisborne Street, East Melbourne (Eugene, Parish Administrator). <b>Rates start at $150/hr ex GST</b> ($165/hr inc GST). 3-hour minimum, flexible. <b>Piano available</b>, need to name the pianist (ideally a musician) so owners can be informed. Saturday afternoons generally fine. Address in a beautiful church; acoustics likely excellent. Capacity not stated, estimate 40 (church hall). Confirm hall size, seating/mats, lighting and kitchen.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — hourly (default 3 hrs)</h3>
+    <h3>Inputs, hourly (default 3 hrs)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="40" oninput="calc('stpeters')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="8" oninput="calc('stpeters')"></div>
@@ -234,11 +240,11 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-stpeters"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-stpeters"></table>
-    <div class="note"><b>Suggestion:</b> at this scale, keep $40 standard minimum — lower prices on 40 seats means working 4× harder for the same money. A co-host (sound bath facilitator, yoga studio, choir crossover) could share promotion and risk. The on-site piano is a big win if it's playable; otherwise bring the rig.</div>
+    <div class="tablewrap"><table id="sc-stpeters"></table></div>
+    <div class="note"><b>Suggestion:</b> at this scale, keep $40 standard minimum, lower prices on 40 seats means working 4× harder for the same money. A co-host (sound bath facilitator, yoga studio, choir crossover) could share promotion and risk. The on-site piano is a big win if it's playable; otherwise bring the rig.</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Event mode.</b> 40 people is a different job: load-in crew, co-hosts, real marketing, a bigger version of you. Financially the ceiling opens (~$800–1,100/session). Energetically, ask whether you want this as the main thing or as a quarterly "gathering" — the intimacy that makes Piano by Heart alive is easier to protect at HUMM/AYG size.</div>
+    <div class="energy"><b>Event mode.</b> 40 people is a different job: load-in crew, co-hosts, real marketing, a bigger version of you. Financially the ceiling opens (~$800–1,100/session). Energetically, ask whether you want this as the main thing or as a quarterly "gathering", the intimacy that makes Piano by Heart alive is easier to protect at HUMM/AYG size.</div>
   </div>
 </div>
 
@@ -247,11 +253,11 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>The Space</b> — Melbourne dance/theatre studios (info@thespace.com.au). <b>Theatre room: $65/hr, upright piano (untuned), live acoustics.</b> New York studio $55/hr (no piano, bring your own). SkyDeck $130/hr. Half-hour booking increments. Capacity not stated — estimate 20. Piano not recently tuned (insurance) — recommend bringing your own keyboard. Good acoustics for voice/piano. Used previously for Resonance choir.
+      <b>The Space</b>, Melbourne dance/theatre studios (info@thespace.com.au). <b>Theatre room: $65/hr, upright piano (untuned), live acoustics.</b> New York studio $55/hr (no piano, bring your own). SkyDeck $130/hr. Half-hour booking increments. Capacity not stated, estimate 20. Piano not recently tuned (insurance), recommend bringing your own keyboard. Good acoustics for voice/piano. Used previously for Resonance choir.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — hourly (default 3 hrs)</h3>
+    <h3>Inputs, hourly (default 3 hrs)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="20" oninput="calc('space')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="4" oninput="calc('space')"></div>
@@ -268,11 +274,11 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-space"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-space"></table>
-    <div class="note"><b>Suggestion:</b> cheap hire ($65/hr) and live acoustics, but the upright is untuned — bring the PX-S1000/MainStage rig. Mid-size (20). Good backup/overflow venue and a natural home for Resonance choir crossover events. Confirm exact address and capacity before booking.</div>
+    <div class="tablewrap"><table id="sc-space"></table></div>
+    <div class="note"><b>Suggestion:</b> cheap hire ($65/hr) and live acoustics, but the upright is untuned, bring the PX-S1000/MainStage rig. Mid-size (20). Good backup/overflow venue and a natural home for Resonance choir crossover events. Confirm exact address and capacity before booking.</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Mid-size, live room.</b> 20 people in a resonant theatre is a sweet spot between HUMM intimacy and event scale. Low hire cost keeps break-even modest (~10 tickets). The untuned piano and dance-studio vibe are the trade-offs — fine if you bring your own sound.</div>
+    <div class="energy"><b>Mid-size, live room.</b> 20 people in a resonant theatre is a sweet spot between HUMM intimacy and event scale. Low hire cost keeps break-even modest (~10 tickets). The untuned piano and dance-studio vibe are the trade-offs, fine if you bring your own sound.</div>
   </div>
 </div>
 
@@ -281,11 +287,11 @@
   <div class="card">
     <h3>Venue profile</h3>
     <div class="profile">
-      <b>Infinite Co</b> — 14 Pakington Street, St Kilda VIC 3182 (Elle/Ecca/Jessie). <b>30 mats fit (3 rows of 10).</b> Lamps and fairy lights create a dim, cosy atmosphere; main overhead lights dimmable. <b>Hire: $240 + GST for 3 hours</b> (reduced from $100/hr); same rate for regular fortnightly bookings. <b>Daytime only: 11am–5pm (5:30 latest)</b> — evening classes start 6pm, so no evening slot. Bring your own piano. Used previously for Resonance.
+      <b>Infinite Co</b>, 14 Pakington Street, St Kilda VIC 3182 (Elle/Ecca/Jessie). <b>30 mats fit (3 rows of 10).</b> Lamps and fairy lights create a dim, cosy atmosphere; main overhead lights dimmable. <b>Hire: $240 + GST for 3 hours</b> (reduced from $100/hr); same rate for regular fortnightly bookings. <b>Daytime only: 11am–5pm (5:30 latest)</b>, evening classes start 6pm, so no evening slot. Bring your own piano. Used previously for Resonance.
     </div>
   </div>
   <div class="card">
-    <h3>Inputs — flat 3-hour hire ($240 + GST)</h3>
+    <h3>Inputs, flat 3-hour hire ($240 + GST)</h3>
     <div class="inputs">
       <div class="field"><label>Capacity</label><input type="number" value="30" oninput="calc('infinite')"></div>
       <div class="field"><label>EB tickets</label><input type="number" value="6" oninput="calc('infinite')"></div>
@@ -300,18 +306,18 @@
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-infinite"></div></div>
   <div class="card">
     <h3>Pricing tiers (sell-out)</h3>
-    <table id="sc-infinite"></table>
+    <div class="tablewrap"><table id="sc-infinite"></table></div>
     <div class="note"><b>Suggestion:</b> great capacity and dimmable lighting, but the daytime-only window clashes with Piano by Heart's evening format. Best used for a Sunday afternoon "matinee" session or as a Resonance choir venue. The $264/3-hr rate is mid-pack; 30 mats gives a strong ceiling if you can fill it in daylight hours.</div>
   </div>
   <div class="card"><h3>Energetic read</h3>
-    <div class="energy"><b>Daytime-only scale.</b> 30 people in a lamp-lit studio is lovely, but the 11am–5pm window means this isn't a Piano by Heart evening — it's a different product (afternoon rest). Don't force the format; either run a Sunday afternoon edition or keep it for Resonance. Break-even ~18 tickets.</div>
+    <div class="energy"><b>Daytime-only scale.</b> 30 people in a lamp-lit studio is lovely, but the 11am–5pm window means this isn't a Piano by Heart evening, it's a different product (afternoon rest). Don't force the format; either run a Sunday afternoon edition or keep it for Resonance. Break-even ~18 tickets.</div>
   </div>
 </div>
 
 <!-- ============ BLANK ============ -->
 <div class="venue hidden" id="v-blank">
   <div class="card">
-    <h3>New venue — type over everything</h3>
+    <h3>New venue, type over everything</h3>
     <div class="profile">Name it, drop in the hire terms from their website or email, and the modeler does the rest. Zero every field you don't need.</div>
   </div>
   <div class="card">
@@ -328,11 +334,11 @@
     </div>
   </div>
   <div class="card"><h3>Sell-out</h3><div class="results" id="res-blank"></div></div>
-  <div class="card"><h3>Pricing tiers (sell-out)</h3><table id="sc-blank"></table></div>
+  <div class="card"><h3>Pricing tiers (sell-out)</h3><div class="tablewrap"><table id="sc-blank"></table></div></div>
 </div>
 
 <div class="footnote">
-  Fee math: Humanitix charges 4% + $0.99 per ticket ex-GST; with GST absorbed that's (4% + $0.99) × 1.1 — e.g. $2.63 on a $35 ticket, $2.85 on $40. Break-even counts EB tickets first. Hire/cleaning/equipment figures include GST where the venue quotes +GST. Edit anything — nothing is saved server-side; refresh restores defaults.
+  Fee math: Humanitix charges 4% + $0.99 per ticket ex-GST; with GST absorbed that's (4% + $0.99) × 1.1, e.g. $2.63 on a $35 ticket, $2.85 on $40. Break-even counts EB tickets first. Hire/cleaning/equipment figures include GST where the venue quotes +GST. Edit anything, nothing is saved server-side; refresh restores defaults.
   <br><br><a href="index.html">← Back to dashboard</a>
 </div>
 
@@ -435,20 +441,31 @@ function calc(v){
     '<div class="metric warn"><div class="v">'+note+'</div><div class="l">Break-even</div></div>');
 }
 
-document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click', function(){
-    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
-    t.classList.add('active');
-    document.querySelectorAll('.venue').forEach(function(x){ x.classList.add('hidden'); });
-    var v = t.getAttribute('data-v');
-    $('v-'+v).classList.remove('hidden');
-    calc(v);
+function selectVenue(v){
+  document.querySelectorAll('.tab').forEach(function(x){
+    var on = x.getAttribute('data-v') === v;
+    x.classList.toggle('active', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  document.querySelectorAll('.venue').forEach(function(x){ x.classList.add('hidden'); });
+  var el = $('v-'+v); if (el) el.classList.remove('hidden');
+  if (history.replaceState) history.replaceState(null, '', '#'+v);
+  calc(v);
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){ selectVenue(t.getAttribute('data-v')); });
 });
-
+window.addEventListener('keydown', function(e){
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var i = tabs.findIndex(function(x){ return x.classList.contains('active'); });
+  if (i < 0) return;
+  var n = (e.key === 'ArrowRight' ? i+1 : i-1+tabs.length) % tabs.length;
+  selectVenue(tabs[n].getAttribute('data-v')); tabs[n].focus();
+});
+{ var start = (location.hash||'').replace('#','');
+  if (document.getElementById('v-'+start)) selectVenue(start); }
 ['humm','ayg','ilh','brunswick','stpeters','space','infinite','blank'].forEach(calc);
 </script>
 </body>
 </html>
-path">
-/Users/danielebuatti/Projects/pbh-dashboard/venues.html
